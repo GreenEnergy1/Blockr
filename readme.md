@@ -10,6 +10,14 @@ It redirects selected domains to `127.0.0.1`. Its PyQt6 interface lets you add s
 
 </div>
 
+<div align="center">
+
+[![Build and publish Blockr](https://github.com/GreenEnergy1/Blockr/actions/workflows/build-release.yml/badge.svg)](https://github.com/GreenEnergy1/Blockr/actions/workflows/build-release.yml)
+[![Latest release](https://img.shields.io/github/v/release/GreenEnergy1/Blockr?display_name=tag)](https://github.com/GreenEnergy1/Blockr/releases/latest)
+[![Last commit](https://img.shields.io/github/last-commit/GreenEnergy1/Blockr)](https://github.com/GreenEnergy1/Blockr/commits/master)
+
+</div>
+
 ## At a glance
 
 - System-level hosts-file blocking—not a browser extension
