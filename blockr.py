@@ -239,10 +239,7 @@ def flush_dns_cache() -> None:
 
 
 # ---------------- STYLE ----------------
-# Palette matches the app icon and landing page: near-black background,
-# a single green accent, everything else quiet. Font stacks are chosen
-# per OS so the app reads as native rather than a ported Windows tool.
-
+# Warm editorial UI inspired by Blockr's focus-first landing page.
 _FONT_SANS = {
     "Windows": '"Segoe UI Variable Text", "Segoe UI", Arial, sans-serif',
     "Darwin": '-apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif',
@@ -254,120 +251,38 @@ _FONT_MONO = {
 }.get(OS_NAME, '"Ubuntu Mono", "DejaVu Sans Mono", monospace')
 
 STYLESHEET = f"""
-QWidget {{
-    background-color: #0a0d10;
-    color: #e7ebee;
-    font-family: {_FONT_SANS};
-    font-size: 13px;
-}}
-
-QLabel#title {{
-    font-size: 19px;
-    font-weight: 600;
-}}
-
-QLabel#subtitle, QLabel#count {{
-    color: #7c8791;
-    font-size: 12px;
-}}
-
-QLineEdit {{
-    background-color: #11161b;
-    border: 1px solid #232b32;
-    border-radius: 8px;
-    padding: 10px 12px;
-    color: #e7ebee;
-    selection-background-color: #22c55e;
-}}
-QLineEdit:focus {{
-    border: 1px solid #22c55e;
-}}
-
-QListWidget {{
-    background-color: #11161b;
-    border: 1px solid #232b32;
-    border-radius: 8px;
-    padding: 4px;
-    font-family: {_FONT_MONO};
-    outline: none;
-}}
-QListWidget::item {{
-    padding: 7px 8px;
-    border-radius: 5px;
-    color: #c4cad2;
-}}
-QListWidget::item:selected {{
-    background-color: #14361f;
-    color: #e7ebee;
-}}
-QListWidget::item:hover:!selected {{
-    background-color: #161d24;
-}}
-
-QPushButton {{
-    border-radius: 8px;
-    padding: 10px;
-    font-weight: 600;
-}}
-QPushButton:disabled {{
-    color: #4f5860;
-}}
-
-QPushButton#primary {{
-    background-color: #22c55e;
-    color: #06210f;
-    border: none;
-}}
-QPushButton#primary:hover {{
-    background-color: #3ad571;
-}}
-QPushButton#primary:pressed {{
-    background-color: #1aa34d;
-}}
-
-QPushButton#secondary {{
-    background-color: transparent;
-    color: #e7ebee;
-    border: 1px solid #232b32;
-}}
-QPushButton#secondary:hover {{
-    border: 1px solid #4f5860;
-}}
-QPushButton#secondary:disabled {{
-    border: 1px solid #1a2027;
-}}
-
-QPushButton#ghost {{
-    background-color: transparent;
-    color: #7c8791;
-    border: 1px solid #232b32;
-    font-weight: 500;
-}}
-QPushButton#ghost:hover {{
-    color: #e7ebee;
-    border: 1px solid #4f5860;
-}}
-
-QFrame#divider {{
-    background-color: #1a2027;
-    max-height: 1px;
-    min-height: 1px;
-}}
-
-QMessageBox {{
-    background-color: #11161b;
-}}
+QWidget {{ background: #eeede7; color: #20221e; font-family: {_FONT_SANS}; font-size: 13px; }}
+QLabel#eyebrow, QLabel#muted, QLabel#count {{ color: #77796f; font-family: {_FONT_MONO}; font-size: 11px; letter-spacing: 1px; }}
+QLabel#brand {{ font-size: 25px; font-weight: 800; letter-spacing: -1px; }}
+QLabel#hero {{ font-size: 30px; font-weight: 800; letter-spacing: -1.5px; }}
+QLabel#heroSmall {{ font-size: 14px; color: #77796f; }}
+QLabel#status {{ color: #252820; font-family: {_FONT_MONO}; font-size: 12px; }}
+QFrame#sidebar {{ background: #e4e3dc; border: none; }}
+QFrame#panel {{ background: #f8f7f1; border: 1px solid #d9d8d0; border-radius: 14px; }}
+QFrame#divider {{ background: #d8d7cf; max-height: 1px; min-height: 1px; }}
+QLineEdit {{ background: #fffef9; border: 1px solid #d7d6ce; border-radius: 8px; padding: 12px; color: #20221e; }}
+QLineEdit:focus {{ border: 1px solid #a7e85b; }}
+QListWidget {{ background: #fffef9; border: 1px solid #d7d6ce; border-radius: 10px; padding: 6px; font-family: {_FONT_MONO}; outline: none; }}
+QListWidget::item {{ padding: 10px; border-radius: 6px; color: #55574f; }}
+QListWidget::item:selected {{ background: #e2f4c6; color: #20221e; }}
+QPushButton {{ border-radius: 8px; padding: 11px 13px; font-weight: 600; }}
+QPushButton#primary {{ background: #b5f36c; color: #20221e; border: none; }}
+QPushButton#primary:hover {{ background: #a6e85a; }}
+QPushButton#secondary {{ background: #f8f7f1; color: #20221e; border: 1px solid #d7d6ce; }}
+QPushButton#secondary:hover {{ border-color: #999b90; }}
+QPushButton#nav {{ background: transparent; color: #77796f; border: none; text-align: left; padding: 12px 14px; }}
+QPushButton#nav:checked {{ background: #f8f7f1; color: #20221e; }}
+QPushButton#ghost {{ background: transparent; color: #77796f; border: 1px solid #d7d6ce; }}
+QMessageBox {{ background: #f8f7f1; }}
 """
-
 
 # ---------------- UI ----------------
 class Blockr(QWidget):
     def __init__(self):
         super().__init__()
-
-        self.setWindowTitle("Blockr")
-        self.resize(460, 660)
-        self.setMinimumSize(400, 540)
+        self.setWindowTitle("Blockr — Focus")
+        self.resize(780, 720)
+        self.setMinimumSize(640, 580)
         self.setStyleSheet(STYLESHEET)
 
         icon_name = {"Windows": "icon.ico", "Darwin": "icon.icns"}.get(OS_NAME, "icon.png")
@@ -377,182 +292,217 @@ class Blockr(QWidget):
         if os.path.exists(icon_path):
             self.setWindowIcon(QIcon(icon_path))
 
-        root = QVBoxLayout(self)
-        root.setContentsMargins(20, 20, 20, 20)
-        root.setSpacing(12)
+        shell = QHBoxLayout(self)
+        shell.setContentsMargins(0, 0, 0, 0)
+        shell.setSpacing(0)
 
-        # Header
-        title = QLabel("Blockr")
-        title.setObjectName("title")
-        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        root.addWidget(title)
+        sidebar = QFrame()
+        sidebar.setObjectName("sidebar")
+        sidebar.setFixedWidth(190)
+        side = QVBoxLayout(sidebar)
+        side.setContentsMargins(20, 26, 18, 22)
+        side.setSpacing(10)
+        brand = QLabel("B.")
+        brand.setObjectName("brand")
+        side.addWidget(brand)
+        eyebrow = QLabel("BLOCKR / FOCUS")
+        eyebrow.setObjectName("eyebrow")
+        side.addWidget(eyebrow)
+        side.addSpacing(22)
 
-        self.subtitle = QLabel("System Control Panel")
-        self.subtitle.setObjectName("subtitle")
-        self.subtitle.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        root.addWidget(self.subtitle)
+        overview = QPushButton("Overview")
+        overview.setObjectName("nav")
+        overview.setCheckable(True)
+        overview.setChecked(True)
+        blocklist_nav = QPushButton("Blocklist")
+        blocklist_nav.setObjectName("nav")
+        blocklist_nav.setCheckable(True)
+        settings_nav = QPushButton("Settings")
+        settings_nav.setObjectName("nav")
+        settings_nav.setCheckable(True)
+        side.addWidget(overview)
+        side.addWidget(blocklist_nav)
+        side.addWidget(settings_nav)
+        side.addStretch(1)
+        side_status = QLabel("●  SYSTEM RULES\n\nHOSTS FILE")
+        side_status.setObjectName("eyebrow")
+        side.addWidget(side_status)
+        shell.addWidget(sidebar)
 
-        root.addSpacing(8)
+        main = QVBoxLayout()
+        main.setContentsMargins(28, 26, 28, 24)
+        main.setSpacing(16)
+        shell.addLayout(main, 1)
 
-        # Input row
+        header = QHBoxLayout()
+        title = QLabel("YOUR FOCUS, PROTECTED")
+        title.setObjectName("eyebrow")
+        header.addWidget(title)
+        header.addStretch(1)
+        self.status_label = QLabel("LOCAL CONTROL / READY")
+        self.status_label.setObjectName("status")
+        header.addWidget(self.status_label)
+        main.addLayout(header)
+
+        hero_panel = QFrame()
+        hero_panel.setObjectName("panel")
+        hero = QVBoxLayout(hero_panel)
+        hero.setContentsMargins(24, 22, 24, 22)
+        hero.setSpacing(10)
+        hero_kicker = QLabel("01 — DESKTOP / SYSTEM-WIDE")
+        hero_kicker.setObjectName("eyebrow")
+        hero.addWidget(hero_kicker)
+        headline = QLabel("Stay in\nyour zone.")
+        headline.setObjectName("hero")
+        hero.addWidget(headline)
+        description = QLabel("Block distracting domains across your computer.\nNo browser extension. No account. Just a local hosts-file rule.")
+        description.setObjectName("heroSmall")
+        description.setWordWrap(True)
+        hero.addWidget(description)
+        status_row = QHBoxLayout()
+        self.protection_dot = QLabel("●")
+        self.protection_dot.setStyleSheet("color:#80b83d;font-size:20px;")
+        status_row.addWidget(self.protection_dot)
+        self.protection_label = QLabel("SYSTEM BLOCKING / READY")
+        self.protection_label.setObjectName("status")
+        status_row.addWidget(self.protection_label)
+        status_row.addStretch(1)
+        hero.addLayout(status_row)
+        main.addWidget(hero_panel)
+
         self.input = QLineEdit()
-        self.input.setPlaceholderText("Paste sites (comma or new lines)")
+        self.input.setPlaceholderText("Add domains — paste a URL, or separate sites with commas / new lines")
         self.input.returnPressed.connect(self.add_sites)
-        root.addWidget(self.input)
-
-        add_btn = QPushButton("Add Sites")
+        main.addWidget(self.input)
+        add_btn = QPushButton("Add to blocklist  ↗")
         add_btn.setObjectName("primary")
         add_btn.clicked.connect(self.add_sites)
-        root.addWidget(add_btn)
+        main.addWidget(add_btn)
 
-        divider = QFrame()
-        divider.setObjectName("divider")
-        root.addWidget(divider)
+        list_header = QHBoxLayout()
+        list_title = QLabel("BLOCKLIST / MANAGED HOSTS")
+        list_title.setObjectName("eyebrow")
+        list_header.addWidget(list_title)
+        list_header.addStretch(1)
+        self.count_label = QLabel()
+        self.count_label.setObjectName("count")
+        list_header.addWidget(self.count_label)
+        main.addLayout(list_header)
 
-        # List
         self.list_widget = QListWidget()
         self.list_widget.itemDoubleClicked.connect(self.remove)
         self.list_widget.itemSelectionChanged.connect(self._sync_actions)
+        main.addWidget(self.list_widget, stretch=1)
 
-        shadow = QGraphicsDropShadowEffect(self.list_widget)
-        shadow.setBlurRadius(28)
-        shadow.setOffset(0, 6)
-        shadow.setColor(QColor(0, 0, 0, 90))
-        self.list_widget.setGraphicsEffect(shadow)
-
-        root.addWidget(self.list_widget, stretch=1)
-
-        self.count_label = QLabel()
-        self.count_label.setObjectName("count")
-        root.addWidget(self.count_label)
-
-        # Actions
-        actions_row = QHBoxLayout()
-        actions_row.setSpacing(10)
-
-        self.remove_btn = QPushButton("Remove Selected")
+        actions = QHBoxLayout()
+        self.remove_btn = QPushButton("Remove selected")
         self.remove_btn.setObjectName("secondary")
         self.remove_btn.clicked.connect(self.remove)
-        actions_row.addWidget(self.remove_btn)
-
-        refresh_btn = QPushButton("Refresh")
+        actions.addWidget(self.remove_btn)
+        refresh_btn = QPushButton("Refresh list")
         refresh_btn.setObjectName("secondary")
         refresh_btn.clicked.connect(self.refresh)
-        actions_row.addWidget(refresh_btn)
-
-        root.addLayout(actions_row)
-
-        seed_btn = QPushButton("Restore Default Blocklist")
+        actions.addWidget(refresh_btn)
+        seed_btn = QPushButton("Restore defaults")
         seed_btn.setObjectName("ghost")
         seed_btn.clicked.connect(self.seed_defaults)
-        root.addWidget(seed_btn)
+        actions.addWidget(seed_btn)
+        main.addLayout(actions)
 
+        overview.clicked.connect(lambda: self._nav(overview, "Overview"))
+        blocklist_nav.clicked.connect(lambda: self._nav(blocklist_nav, "Blocklist"))
+        settings_nav.clicked.connect(lambda: self._nav(settings_nav, "Settings"))
         self.refresh()
 
-    # ---------------- HELPERS ----------------
+    def _nav(self, active, section):
+        for button in self.findChildren(QPushButton, "nav"):
+            button.setChecked(button is active)
+        if section == "Settings":
+            QMessageBox.information(self, "Blockr settings", "Blockr edits your operating system hosts file.\n\nWindows: C:\\Windows\\System32\\drivers\\etc\\hosts\nmacOS / Linux: /etc/hosts\n\nOnly entries tagged #BLOCKR are managed by the app.")
+        elif section == "Blocklist":
+            self.input.setFocus()
+        else:
+            self.list_widget.setFocus()
+
     def _report_error(self, err: Exception) -> None:
         if isinstance(err, PermissionError):
-            QMessageBox.critical(
-                self,
-                "Permission denied",
-                "Blockr couldn't write to the hosts file.\n\n"
-                "Make sure it's running with administrator/root access, "
-                "then try again.",
-            )
+            QMessageBox.critical(self, "Permission denied", "Blockr couldn't write to the hosts file.\n\nMake sure it's running with administrator/root access, then try again.")
         else:
             QMessageBox.critical(self, "Something went wrong", str(err))
-
-    def _set_status(self, text: str) -> None:
-        self.subtitle.setText(text)
 
     def _sync_actions(self) -> None:
         item = self.list_widget.currentItem()
         selectable = bool(item) and bool(item.flags() & Qt.ItemFlag.ItemIsSelectable)
         self.remove_btn.setEnabled(selectable)
 
-    # ---------------- ACTIONS ----------------
     def refresh(self) -> None:
         try:
             sites = get_blocked_sites()
         except Exception as err:
             self._report_error(err)
             return
-
         self.list_widget.clear()
         if sites:
             self.list_widget.addItems(sites)
         else:
-            empty = QListWidgetItem("No domains blocked yet — add one above")
+            empty = QListWidgetItem("Nothing blocked yet — add a domain above")
             empty.setFlags(Qt.ItemFlag.NoItemFlags)
-            empty.setForeground(QColor("#4f5860"))
+            empty.setForeground(QColor("#77796f"))
             self.list_widget.addItem(empty)
-
         n = len(sites)
-        self.count_label.setText(f"{n} domain{'s' if n != 1 else ''} blocked")
+        self.count_label.setText(f"{n:02d} DOMAIN{'S' if n != 1 else ''}")
+        self.protection_label.setText("SYSTEM BLOCKING / ACTIVE" if n else "SYSTEM BLOCKING / READY")
+        self.status_label.setText(f"{n} RULE{'S' if n != 1 else ''} ACTIVE")
         self._sync_actions()
 
     def add_sites(self) -> None:
         raw = self.input.text()
         if not raw.strip():
             return
-
         try:
             added, skipped = batch_add(raw)
         except Exception as err:
             self._report_error(err)
             return
-
         self.input.clear()
         self.refresh()
         if added:
             flush_dns_cache()
-
         if added and skipped:
-            self._set_status(f"Added {added} · {skipped} already blocked")
+            self.status_label.setText(f"ADDED {added} / {skipped} ALREADY EXIST")
         elif added:
-            self._set_status(f"Added {added} domain{'s' if added != 1 else ''}")
+            self.status_label.setText(f"ADDED {added} DOMAIN{'S' if added != 1 else ''}")
         else:
-            self._set_status("Already on the blocklist")
+            self.status_label.setText("ALREADY ON BLOCKLIST")
 
     def remove(self) -> None:
         item = self.list_widget.currentItem()
         if not item or not (item.flags() & Qt.ItemFlag.ItemIsSelectable):
             return
-
         site = item.text()
         try:
             remove_site(site)
         except Exception as err:
             self._report_error(err)
             return
-
         self.refresh()
         flush_dns_cache()
-        self._set_status(f"Removed {site}")
+        self.status_label.setText(f"REMOVED {site}")
 
     def seed_defaults(self) -> None:
-        reply = QMessageBox.question(
-            self,
-            "Restore default blocklist",
-            f"Add {len(DEFAULT_BLOCKS)} default domains to your blocklist?",
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-        )
+        reply = QMessageBox.question(self, "Restore default blocklist", f"Add {len(DEFAULT_BLOCKS)} default domains to your blocklist?", QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
         if reply != QMessageBox.StandardButton.Yes:
             return
-
         try:
             already_blocked = set(get_blocked_sites())
-            added = sum(
-                1 for site in DEFAULT_BLOCKS if add_site(site, already_blocked)
-            )
+            added = sum(1 for site in DEFAULT_BLOCKS if add_site(site, already_blocked))
         except Exception as err:
             self._report_error(err)
             return
-
         self.refresh()
         if added:
             flush_dns_cache()
-        self._set_status(f"Restored defaults — added {added}")
+        self.status_label.setText(f"RESTORED DEFAULTS / +{added}")
 
 
 # ---------------- RUN ----------------
