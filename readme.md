@@ -1,25 +1,31 @@
 # Blockr
 
-**Blockr is a desktop focus tool that blocks distracting websites across your computer by managing entries in the operating system's hosts file.**
+**Stay in your zone.** Blockr is a desktop focus tool that blocks distracting websites across your computer by managing entries in the operating system's hosts file.
 
-Instead of running a browser extension, Blockr redirects selected domains to the local loopback address 127.0.0.1. Its small PyQt6 interface lets you add sites, remove them, refresh the current list, or restore a built-in blocklist.
+It redirects selected domains to `127.0.0.1`. Its PyQt6 interface lets you add sites, remove them, refresh the current list, or restore a built-in blocklist.
 
-- Website: https://blockr.joelkajubi.site/
-- Portfolio project: https://joelkajubi.site/project.html?slug=blockr
-- Repository: https://github.com/GreenEnergy1/Blockr
+<div align="center">
 
-## Features
+[**Website**](https://blockr.joelkajubi.site/) · [**Download latest release**](https://github.com/GreenEnergy1/Blockr/releases/latest) · [**Portfolio**](https://joelkajubi.site/project.html?slug=blockr) · [**Architecture**](docs/architecture.md) · [**Packaging guide**](PACKAGING.md)
 
-- Block one domain or paste a batch of domains separated by commas or new lines.
-- Normalize common URL input (protocol, www, and path) to a domain entry.
-- View Blockr-managed entries and remove a selected domain.
-- Restore the built-in default blocklist.
-- Refresh the displayed list from the system hosts file.
-- Flush the OS DNS cache after changes when a supported cache-flush command is available.
-- Request administrator/root privileges through the platform's native elevation mechanism.
-- Build distributable packages for Windows, macOS, and Linux.
+</div>
 
-## How blocking works
+## At a glance
+
+- System-level hosts-file blocking—not a browser extension
+- Add a single domain or paste a batch separated by commas or new lines
+- Normalize common URL input (protocol, www, and path) to a domain entry
+- View Blockr-managed entries, remove selected domains, and refresh the list
+- Restore the built-in starter blocklist
+- Attempt an OS DNS cache flush after changes
+- Request administrator/root privileges using the platform's native elevation mechanism
+- Package for Windows, macOS, and Linux
+
+## Preview
+
+See the [Blockr website](https://blockr.joelkajubi.site/) for the product overview and download information.
+
+## How it works
 
 Blockr writes entries like these to the system hosts file:
 
@@ -28,28 +34,28 @@ Blockr writes entries like these to the system hosts file:
 127.0.0.1 www.example.com #BLOCKR
 ```
 
-The #BLOCKR marker identifies entries that belong to the app. Blockr only lists, removes, and manages lines carrying that marker; it is designed to leave unrelated hosts-file entries untouched.
+The `#BLOCKR` marker identifies lines managed by the app. Blockr uses this marker to find and remove its own entries while leaving unrelated hosts-file entries outside its management.
 
-This is system-wide hosts-file blocking, not a network firewall, DNS filtering service, or browser-only extension. It can block the listed hostnames, but it does not automatically cover every subdomain or alternate domain a site may use.
+This is local hostname redirection, not a network firewall, DNS filtering service, or browser-only extension. It blocks the listed hostnames but does not automatically cover every subdomain, mirror, or alternate domain a site may use.
 
 ## Requirements
 
-- Python 3.10 or newer
+- Python 3.10+
 - PyQt6
 - Administrator/root privileges to modify the system hosts file
-- On Linux, pkexec and a PolicyKit authentication agent for the graphical elevation flow
+- Linux graphical elevation: `pkexec` and a PolicyKit authentication agent
 
-Hosts file locations:
+Hosts-file locations:
 
-| Platform | File |
+| OS | Path |
 | --- | --- |
-| Windows | C:\\Windows\\System32\\drivers\\etc\\hosts |
-| macOS | /etc/hosts |
-| Linux | /etc/hosts |
+| Windows | `C:\\Windows\\System32\\drivers\\etc\\hosts` |
+| macOS | `/etc/hosts` |
+| Linux | `/etc/hosts` |
 
 ## Run from source
 
-### Windows
+### Windows (PowerShell)
 
 ```powershell
 py -m venv .venv
@@ -67,36 +73,59 @@ python3 -m pip install PyQt6
 python3 blockr.py
 ```
 
-Blockr checks whether it is running with elevated privileges and relaunches itself through the platform's privilege prompt when needed.
+Blockr checks for elevated privileges and relaunches through the platform privilege prompt when required.
 
-## Build installers
+## Build packages
 
-Detailed platform-specific packaging instructions, dependencies, outputs, and signing notes are in [PACKAGING.md](PACKAGING.md).
+| Platform | Output | Build spec |
+| --- | --- | --- |
+| Windows | `blockr.exe` | `packaging/windows/blockr-win.spec` |
+| macOS | `Blockr.app` + versioned DMG | `packaging/mac/blockr-mac.spec` |
+| Linux | `.deb` and `.rpm` | `packaging/linux/blockr-linux.spec` |
 
-| Platform | Package |
-| --- | --- |
-| Windows | .exe |
-| macOS | .dmg containing the app bundle |
-| Linux | .deb and .rpm |
+Build on the target OS; PyInstaller does not cross-compile native bundles. See [PACKAGING.md](PACKAGING.md) for complete steps, dependencies, output names, and macOS signing notes.
 
-Build each package on its target operating system. PyInstaller does not cross-compile these native bundles.
+## GitHub Actions
+
+The workflow in [`.github/workflows/build-release.yml`](.github/workflows/build-release.yml) builds Windows, macOS, and Linux packages in parallel when a `v*` tag is pushed. It uploads build artifacts and attaches the resulting installers to the matching GitHub Release. You can also trigger it manually from the Actions tab.
+
+To publish a release:
+
+1. Update the project version and release notes as appropriate.
+2. Push a version tag, for example `v1.0.0`.
+3. Check the workflow run and download the attached assets from the GitHub Release.
 
 ## Important notes
 
-- Hosts-file changes affect the whole computer and may take a moment to become visible. Blockr attempts to flush the DNS cache, but behavior depends on the OS and resolver setup.
-- A browser may retain its own DNS cache or use DNS-over-HTTPS; restarting the browser or adjusting its DNS settings may be necessary.
-- Blocking a domain does not guarantee that all related subdomains, mirrors, or alternate domains are blocked.
-- The built-in blocklist is a starter list, not a maintained or exhaustive catalog.
+- Hosts-file changes affect the whole computer; DNS updates may take time.
+- Blockr attempts to flush the DNS cache, but success depends on OS and resolver setup.
+- Browsers may keep their own DNS cache or use DNS-over-HTTPS.
+- Blocking a domain does not guarantee that all subdomains or alternate domains are blocked.
+- The built-in list is a starter list, not a maintained or exhaustive catalog.
 - Back up your hosts file if it contains custom entries you cannot easily recreate.
 
-## Project structure
+## Repository map
 
-- blockr.py — PyQt6 desktop app, privilege elevation, hosts-file operations, DNS cache flush, and UI.
-- index.html — product landing page.
-- PACKAGING.md — native package build instructions.
-- packaging/ — platform-specific PyInstaller specs, scripts, and desktop integration assets.
-- icon.* — application icon assets and formats.
+```text
+Blockr/
+├── blockr.py                  # PyQt6 app, UI, hosts logic, elevation, DNS flush
+├── index.html                 # Product landing page
+├── PACKAGING.md               # Native package build instructions
+├── docs/
+│   └── architecture.md        # Implementation notes and limitations
+├── packaging/
+│   ├── windows/               # Windows PyInstaller spec
+│   ├── mac/                   # macOS spec and DMG script
+│   └── linux/                 # Linux spec, DEB/RPM scripts, desktop entry
+├── .github/workflows/
+│   └── build-release.yml      # OS matrix build and tagged release
+└── icon.*                     # Platform icon assets
+```
 
 ## License
 
-The repository currently includes packaging documentation that references MIT for a sample RPM build, but no root-level license file was found during documentation review. Check the repository's licensing status before redistributing or incorporating Blockr into another project.
+The repository currently has no root-level license file. Packaging documentation includes an MIT license example for a sample RPM spec, which does not itself establish the project's license. Check licensing before redistribution or reuse.
+
+---
+
+<p align="center"><sub>BLOCKR / FOCUS TOOL — LOCAL RULES. INTENTIONAL ATTENTION.</sub></p>
