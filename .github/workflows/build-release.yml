@@ -22,7 +22,7 @@ jobs:
             artifact: blockr-windows
             files: dist/blockr.exe
           - platform: macos
-            os: macos-14
+            os: macos-15
             command: pyinstaller packaging/mac/blockr-mac.spec
             artifact: blockr-macos
             files: dist/Blockr-*.dmg
@@ -36,12 +36,11 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-          cache: pip
       - name: Install build dependencies
         shell: bash
         run: |
