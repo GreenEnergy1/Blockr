@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Blockr website
+    url: https://blockr.joelkajubi.site/
+    about: Read about Blockr and find project links.
+  - name: Latest releases
+    url: https://github.com/GreenEnergy1/Blockr/releases/latest
+    about: Download the latest published build.
