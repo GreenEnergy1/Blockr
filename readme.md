@@ -132,7 +132,7 @@ Blockr/
 
 ## License
 
-The repository currently has no root-level license file. Packaging documentation includes an MIT license example for a sample RPM spec, which does not itself establish the project's license. Check licensing before redistribution or reuse.
+This project is licensed under the [MIT License](LICENSE). You are free to use, modify, and distribute the software in accordance with its terms.
 
 ---
 
